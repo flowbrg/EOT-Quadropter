@@ -81,7 +81,7 @@ fprintf('Final SoC   : %.5f\n',x_real(end,17));
 %% Figure 1: Ideal and actual trajectories
 
 figure(1); clf;
-set(gcf,'Name','fmincon Trajectories');
+set(gcf,'Name','Trajectories');
 
 % --- 3D View ---
 subplot(1,2,1); hold on; grid on; axis equal;
@@ -99,7 +99,7 @@ plot3(scen.target_pos(1),scen.target_pos(2),scen.target_pos(3), ...
     'p','MarkerSize',16,'MarkerFaceColor','y', ...
     'MarkerEdgeColor','k','DisplayName','Target');
 plot3(X_sol(1,:),X_sol(2,:),X_sol(3,:), ...
-    'b-','LineWidth',2, 'DisplayName','Ideal fmincon trajectory');
+    'b-','LineWidth',2, 'DisplayName','Ideal trajectory');
 plot3(x_real(:,1),x_real(:,2),x_real(:,3), ...
     'r-','LineWidth',2, 'DisplayName','Actual trajectory');
 
@@ -142,7 +142,7 @@ legend('Start','Target', ...
 %% Figure 2: Ideal vs actual states + SoC
 
 figure(2); clf;
-set(gcf,'Name','UAV and battery states - fmincon', ...
+set(gcf,'Name','UAV and battery states', ...
     'Position',[100 50 1100 950]);
 
 col = lines(3);
@@ -200,7 +200,7 @@ legend('Simulated SoC','Location','best');
 %% Figure 3: Rotor speeds - reference vs actual
 
 figure(3); clf;
-set(gcf,'Name','Motor speeds - fmincon', ...
+set(gcf,'Name','Motor speeds', ...
     'Position',[100 100 1100 700]);
 
 for i = 1:4
@@ -229,23 +229,23 @@ pos_real = x_real(:,1:3);
 pos_error = sqrt(sum((pos_real-pos_expected).^2,2));
 
 figure(4); clf;
-set(gcf,'Name','Tracking error - fmincon', ...
+set(gcf,'Name','Tracking error', ...
     'Position',[1000 70 700 700]);
 
-set(gcf,'Name','Tracking error - fmincon', ...
+set(gcf,'Name','Tracking error', ...
     'Position',[1000 70 700 550]);
 
 plot(t_real,pos_error,'LineWidth',1.5);
 grid on;
 xlabel('Time (s)');
 ylabel('Position error (m)');
-title('Tracking error: actual model vs fmincon trajectory');
+title('Tracking error: actual model vs ideal trajectory');
 
 
 %% Figure 5: Optimized inputs (Rotor accelerations)
 
 figure(5); clf;
-set(gcf,'Name','Angular accelerations - fmincon', ...
+set(gcf,'Name','Angular accelerations', ...
     'Position',[100 100 1100 700]);
 
 for i = 1:4
@@ -257,5 +257,3 @@ for i = 1:4
     xlabel('Time (s)');
     title(sprintf('Rotor %d input',i));
 end
-
-fprintf('\nfmincon simulation completed.\n');

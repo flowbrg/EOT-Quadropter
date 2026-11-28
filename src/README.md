@@ -64,7 +64,8 @@ Units: $k_T$ [$N/(rad/s)^2$], $k_Q$ [$Nm/(rad/s)^2$], $l$ [m]. The yaw torque co
 
 ### 1.3 Neglected rotor terms (H5)
 
-The rotor angular momentum $J_r\omega_G$ ($\omega_G=-\omega_1+\omega_2-\omega_3+\omega_4$) would add the gyroscopic torque $J_r\omega_G[-q\ \ p\ \ 0]^\top$, and its variation the yaw torque $J_r\dot\omega_G$. Both are **not** in the model (`dyn.m`). Order of magnitude for one rotor accelerating by 20 rad/s over the open-loop motor time constant (23 ms, section 3.3): $J_r\dot\omega\approx3\times10^{-5}\cdot20/0.023=2.6\times10^{-2}$ N·m, against $\approx6\times10^{-3}$ N·m for the corresponding variation of the reaction torque $2k_Q\omega_h\Delta\omega$. The yaw dynamics are therefore inaccurate during fast speed transients.
+The rotor angular momentum $J_r\omega_G$ ($\omega_G=-\omega_1+\omega_2-\omega_3+\omega_4$) would add the gyroscopic torque $J_r\omega_G[-q\ \ p\ \ 0]^\top$, and its variation the yaw torque $J_r\dot\omega_G$.
+Only the gyroscopic torque is featured in the model `src/models/dyn.m`.
 
 ### 1.4 State-space model (12 states)
 
@@ -74,22 +75,22 @@ $$
 
 $$
 \begin{aligned}
-\dot x&=v_x,\quad \dot y=v_y,\quad \dot z=v_z,\\
-\dot v_x&=\tfrac{T}{m}(c_\psi s_\theta c_\phi+s_\psi s_\phi),\quad
-\dot v_y=\tfrac{T}{m}(s_\psi s_\theta c_\phi-c_\psi s_\phi),\quad
-\dot v_z=\tfrac{T}{m}c_\theta c_\phi-g,\\
-\dot\phi&=p+s_\phi t_\theta q+c_\phi t_\theta r,\quad
-\dot\theta=c_\phi q-s_\phi r,\quad
-\dot\psi=\tfrac{s_\phi q+c_\phi r}{c_\theta},\\
-\dot p&=\tfrac{(J_{yy}-J_{zz})qr+\Gamma_\phi}{J_{xx}},\quad
-\dot q=\tfrac{(J_{zz}-J_{xx})rp+\Gamma_\theta}{J_{yy}},\quad
-\dot r=\tfrac{(J_{xx}-J_{yy})pq+\Gamma_\psi}{J_{zz}}.
+\dot x&=v_x,\\ \dot y&=v_y,\\ \dot z&=v_z,\\
+\dot v_x&=\tfrac{T}{m}(c_\psi s_\theta c_\phi+s_\psi s_\phi),\\
+\dot v_y&=\tfrac{T}{m}(s_\psi s_\theta c_\phi-c_\psi s_\phi),\\
+\dot v_z&=\tfrac{T}{m}c_\theta c_\phi-g,\\
+\dot\phi&=p+s_\phi t_\theta q+c_\phi t_\theta r,\\
+\dot\theta&=c_\phi q-s_\phi r,\\
+\dot\psi&=\tfrac{s_\phi q+c_\phi r}{c_\theta},\\
+\dot p&=\tfrac{(J_{yy}-J_{zz})qr+\Gamma_\phi- J_r\,\omega_G\,q}{J_{xx}},\\
+\dot q&=\tfrac{(J_{zz}-J_{xx})rp+\Gamma_\theta+ J_r\,\omega_G\,p}{J_{yy}},\\
+\dot r&=\tfrac{(J_{xx}-J_{yy})pq+\Gamma_\psi}{J_{zz}}.
 \end{aligned}
 $$
 
 The kinematics are exact (no small-angle approximation). This is `dyn.m`.
 
-> **Classification.** Nonlinear, time-invariant, continuous-time, MIMO (12 states, 4 inputs), deterministic.
+> **Classification.** Nonlinear, time-invariant, continuous-time, MIMO (12 states, 4 inputs), deterministic. \
 > **Validity.** The Euler parametrization is singular at $\theta=\pm\pi/2$ ($t_\theta$, $1/c_\theta$). The NLP enforces $|\phi|,|\theta|\le35^\circ$ (section 5). Quaternions would remove the singularity.
 
 ### 1.5 Hover

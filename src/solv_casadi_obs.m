@@ -7,8 +7,8 @@
 import casadi.*
 
 %% --- Paramètres du NLP ---
-Tf_init  = 20;    % initialisation Tf (s)
-Tf_min   = 8;     % [s]  (HYPOTHESE : a valider)
+Tf_init  = 10;    % initialisation Tf (s)
+Tf_min   = 2;     % [s]  (HYPOTHESE : a valider)
 Tf_max   = 40;    % [s]  (HYPOTHESE : a valider)
 N        = nlp.N; % nombre d'intervalles
 
@@ -111,16 +111,11 @@ wxJw   = [q_*Jw(3) - r_*Jw(2);
 
 % Vitesse nette des rotors selon z_b : wG = sum(s_i w_i), s = (-1,+1,-1,+1)
 wG_s  = -w_s(1) + w_s(2) - w_s(3) + w_s(4);
-% Acceleration correspondante (dw_s = uc_s)
-wGd_s = -uc_s(1) + uc_s(2) - uc_s(3) + uc_s(4);
 
 % Couple gyroscopique des rotors : Jr*wG*[-q; p; 0]
 Ggyro_s = drone.Jr*wG_s*vertcat(-q_, p_, 0);
 
-% Couple de reaction a l'acceleration des rotors (lacet) : -Jr*dwG/dt
-Gacc_s  = vertcat(0, 0, -drone.Jr*wGd_s);
-
-dom_s = (-wxJw + [Gphi_s; Gth_s; Gpsi_s] + Ggyro_s + Gacc_s) ./ ...
+dom_s = (-wxJw + [Gphi_s; Gth_s; Gpsi_s] + Ggyro_s) ./ ...
         [drone.Jxx; drone.Jyy; drone.Jzz];
 
 deta_s = Wm_s*om_s;
