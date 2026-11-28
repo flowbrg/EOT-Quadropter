@@ -32,7 +32,7 @@ You can select one of 4 different solutions:
 | `solv_casadi.m` | Same as `solv_fmincon.m` | CasADi + IPOPT | `False` | `True` |
 | `solv_casadi_obs.m` | Same as `solv_fmincon_obs.m` | CasADi + IPOPT | ``True`` | ``True`` |
 
-This `src/main.m script` is written so that you do not have to rerun the solving scripts each time. Nevertheless, you can force it to rerun it everytime by setting `FORCE_RUN_SOLV` to `True`.
+This `src/main.m` script is written so that you do not have to rerun the solving scripts each time. Nevertheless, you can force it to rerun it everytime by setting `FORCE_RUN_SOLV` to `True`.
 
 
 The NLP uses a 16-state model $[x\ y\ z\ v_x\ v_y\ v_z\ \phi\ \theta\ \psi\ p\ q\ r\ \omega_1\ldots\omega_4]$ with the rotor accelerations $\dot\omega_i$ as inputs, discretized on $N$ intervals (`nlp.N`, set in `src/init_params.m`).
