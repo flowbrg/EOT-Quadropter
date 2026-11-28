@@ -27,10 +27,10 @@ You can select one of 4 different solutions:
 
 | Script | Scenario | Solver | `OBSTACLES` | `USE_CASADI` |
 |---|---|---|---|---|
-| `src/solv_fmincon.m` | Simple trajectory, no obstacles | fmincon (interior-point) | `False` | `False` |
-| `src/olv_fmincon_obs.m` | Trajectory with obstacles (buildings) | fmincon (interior-point) | `True` | `False` |
-| `src/solv_casadi.m` | Same as `solv_fmincon.m` | CasADi + IPOPT | `False` | `True` |
-| `src/solv_casadi_obs.m` | Same as `solv_fmincon_obs.m` | CasADi + IPOPT | ``True`` | ``True`` |
+| `solv_fmincon.m` | Simple trajectory, no obstacles | fmincon (interior-point) | `False` | `False` |
+| `solv_fmincon_obs.m` | Trajectory with obstacles (buildings) | fmincon (interior-point) | `True` | `False` |
+| `solv_casadi.m` | Same as `solv_fmincon.m` | CasADi + IPOPT | `False` | `True` |
+| `solv_casadi_obs.m` | Same as `solv_fmincon_obs.m` | CasADi + IPOPT | ``True`` | ``True`` |
 
 This `src/main.m script` is written so that you do not have to rerun the solving scripts each time. Nevertheless, you can force it to rerun it everytime by setting `FORCE_RUN_SOLV` to `True`.
 
