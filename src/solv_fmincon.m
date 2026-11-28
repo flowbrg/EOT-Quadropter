@@ -15,7 +15,7 @@
 % This script does not 
 
 %% NLP parameters
-Tf_init = 20;  Tf_min = 8;  Tf_max = 40;   % [s]
+Tf_init = 10;  Tf_min = 2;  Tf_max = 40;   % [s]
 N       = nlp.N;                              % intervals
 nx      = nlp.nx;  nu = nlp.nu;
 w_h     = drone.w_h;                        % hover speed [rad/s]

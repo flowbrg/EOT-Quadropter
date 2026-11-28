@@ -267,5 +267,3 @@ for i = 1:4
     xlabel('Time (s)');
     title(sprintf('Rotor %d input',i));
 end
-
-fprintf('\nfmincon simulation completed.\n');

@@ -305,8 +305,6 @@ for i = 1:4
     title(sprintf('Rotor %d input',i));
 end
 
-fprintf('\nfmincon simulation completed.\n');
-
 %% Local function
 function sd = signed_dist_aabb(P, bd)
 % P : M x 3 positions ; bd = [xc yc dx dy hz] ; box occupying z in [0, hz]
