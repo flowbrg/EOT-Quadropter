@@ -3,7 +3,7 @@ Answer to <strong>[this](https://github.com/mathworks/MATLAB-Simulink-Challenge-
 
 
 <table>
-<td><img src="https://gist.githubusercontent.com/robertogl/e0115dc303472a9cfd52bbbc8edb7665/raw/UAV_plan.png"  width=500 /></td>
+<td><img src="figures/readme_trajectory.jpg"  width=500 /></td>
 <td><p><h1>Energy-Optimal Trajectory Planning for Multirotor Drones</h1></p>
 </table>
 
@@ -34,12 +34,7 @@ You can select one of 4 different solutions:
 
 This `src/main.m script` is written so that you do not have to rerun the solving scripts each time. Nevertheless, you can force it to rerun it everytime by setting `FORCE_RUN_SOLV` to `True`.
 
-Example of a trajectory with obstacles:
-<center>
-<img src="./figures/plot_trajectory.jpg"  width=500 />
-</center>
 
-\
 The NLP uses a 16-state model $[x\ y\ z\ v_x\ v_y\ v_z\ \phi\ \theta\ \psi\ p\ q\ r\ \omega_1\ldots\omega_4]$ with the rotor accelerations $\dot\omega_i$ as inputs, discretized on $N$ intervals (`nlp.N`, set in `src/init_params.m`).
 The full derivation (dynamics, motor, battery, energy criterion, collocation, Hessian) is in `docs/`.
 
