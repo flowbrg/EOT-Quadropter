@@ -34,7 +34,7 @@ scen.n_buildings = size(scen.buildings, 1);
 
 %  Safety margin around buildings [m]
 %  To be added to dx, dy, hz when formulating the constraints
-scen.ecart = 1.0;    % 1 m margin — consistent with the ~0.5 m wingspan of the drone
+scen.ecart = 1.0;    % 1 m margin
 
 %% Flight space bounds
 scen.x_min = 0;   scen.x_max = 55;   % [m]
