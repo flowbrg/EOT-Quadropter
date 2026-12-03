@@ -30,9 +30,6 @@ addpath("model");
 addpath("data");
 addpath("sols");
 
-assert(isfile('data/params.mat'), 'Run init_params.m');
-assert(isfile('data/scenario.mat'), 'Run init_scenario.m');
-
 load('data/params.mat');
 load('data/scenario.mat');
 
