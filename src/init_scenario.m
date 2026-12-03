@@ -6,8 +6,6 @@
 %              dx, dy = half-dimensions along x and y
 %              hz = total height (the building occupies z in [0, hz])
 
-scen = struct();
-
 %% Start and arrival
 scen.start_pos  = [0,  0,  0];   % [m] initial position  (x, y, z)
 scen.target_pos = [50, 50, 0];   % [m] final position    (x, y, z)

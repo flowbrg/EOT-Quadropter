@@ -12,8 +12,6 @@
 %     via prob2struct, as long as the dynamics function and optimization criterion
 %     operations (code) remains supported.
 
-addpath("data/generated_fmincon/")
-
 %% NLP Parameters
 Tf_init = 10;  Tf_min = 2;  Tf_max = 40;   % [s]
 N       = nlp.N;                              % intervals
@@ -131,11 +129,7 @@ x0.X  = X_init;
 x0.U  = zeros(nu,N+1);
 
 %% Problem to structure
-genDir = fullfile(pwd,'data/generated_fmincon');
-if ~exist(genDir,'dir')
-    mkdir(genDir);
-end
-addpath(genDir)
+% genDir = fullfile(pwd,'data/generated_fmincon'); created in main.m
 
 solverProb = prob2struct(prob, x0, ...
     'ObjectiveDerivative',  'auto-reverse', ...

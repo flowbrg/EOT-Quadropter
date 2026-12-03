@@ -9,7 +9,26 @@ FORCE_RUN_SOLV = false; % Force rerun the solv script
 
 %% Main
 
-addpath("./model");
+% Parameters directory
+dataDir = fullfile(pwd,'data');
+if ~exist(dataDir,'dir')
+    mkdir(dataDir);
+end
+% generated objective derivative, constraint derivative and hessian 
+% functions directory
+genDir = fullfile(dataDir,'generated_fmincon');
+if ~exist(genDir,'dir')
+    mkdir(genDir);
+end
+% Solutions directory
+solsDir = fullfile(pwd,'sols');
+if ~exist(solsDir,'dir')
+    mkdir(solsDir);
+end
+
+addpath("model");
+addpath("data");
+addpath("sols");
 
 assert(isfile('data/params.mat'), 'Run init_params.m');
 assert(isfile('data/scenario.mat'), 'Run init_scenario.m');
