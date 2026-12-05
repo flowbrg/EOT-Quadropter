@@ -132,8 +132,8 @@ x0.U  = zeros(nu,N+1);
 % genDir = fullfile(pwd,'data/generated_fmincon'); created in main.m
 
 solverProb = prob2struct(prob, x0, ...
-    'ObjectiveDerivative',  'auto-reverse', ...
-    'ConstraintDerivative', 'auto-reverse', ...
+    'ObjectiveDerivative',  'auto-forward', ...
+    'ConstraintDerivative', 'auto-forward', ...
     'FileLocation', genDir, ...
     'ObjectiveFunctionName', 'fmincon_objective_obs', ...
     'ConstraintFunctionName', 'fmincon_constraints_obs');
@@ -181,7 +181,7 @@ options = optimoptions('fmincon', ...
     'MaxFunctionEvaluations',   1e7, ...
     'OptimalityTolerance',      1e-5, ...
     'ConstraintTolerance',      1e-5, ...
-    'StepTolerance',            1e-3, ... % Using this settings because otherwise it does more than 3000 steps
+    'StepTolerance',            1e-3, ...
     'Display',                  'iter');
 
 solverProb.options = options;
@@ -230,7 +230,7 @@ save('sols/sol_fmincon_obs.mat', 'X_sol', 'U_sol', 't_sol', 'Tf_sol', ...
 %% Local functions
 
 function gen_hess_loc(drone, mot, N, P_ref)
-% Writes hess_loc.m: Hessian (41 x 41) of the Lagrangian of one collocation interval,
+% Writes hess_loc_obs.m: Hessian (41 x 41) of the Lagrangian of one collocation interval,
 % w.r.t. zl = [Tf; x_k; u_k; x_{k+1}; u_{k+1}], for multipliers lam (16 x 1) of its defects.
 % (The term c_T*Tf is linear: no contribution.)
 syms Tf_s real
@@ -251,8 +251,9 @@ function H = hess_lagr(z, lambda, hs)
 %            (fmincon interior-point convention: + sign for both types)
 %
 % Contributions:
-% 1) objective + collocation: sum of the 41x41 local blocks from model/hess_loc.m,
-%    assembled in a sparse manner (sparse sum due to overlaps between neighboring intervals);
+% 1) objective + collocation: sum of the 41x41 local blocks from
+%    data/generated_fmincon/hess_loc_obs.m, assembled in a sparse manner
+%    (sparse sum due to overlaps between neighboring intervals);
 % 2) constraints: c_b = 1 - s_b(r_k), DIAGONAL Hessian (only the pair x_k, y_k, z_k):
 %    d^2 c_b / dr_i^2 = -p(p-1) (r_i - c_i)^(p-2) / a_i^p
 % 3) Boundary conditions, c_T*Tf: linear -> 0.
@@ -263,7 +264,7 @@ function H = hess_lagr(z, lambda, hs)
     lam_eq = reshape(lambda.eqnonlin, hs.nx, N);
     V = zeros(nloc*nloc, N);
     for k = 1:N
-        Hk = hess_loc(z(hs.LOC(:,k)), lam_eq(:,k));    % model/hess_loc.m
+        Hk = hess_loc_obs(z(hs.LOC(:,k)), lam_eq(:,k));
         V(:,k) = Hk(:);
     end
     H = sparse(hs.I, hs.J, V(:), hs.nz, hs.nz);
