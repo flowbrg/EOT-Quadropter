@@ -10,7 +10,7 @@ import casadi.*
 Tf_init  = 10;    % initialisation Tf (s)
 Tf_min   = 2;     % [s]  (HYPOTHESE : a valider)
 Tf_max   = 40;    % [s]  (HYPOTHESE : a valider)
-N        = nlp.N; % nombre d'intervalles
+N        = 100; % nombre d'intervalles
 
 g0       = 9.81;
 w_h      = drone.w_h;   % vitesse hover analytique [rad/s]
@@ -27,7 +27,7 @@ ang_lim  = deg2rad(35);              % (HYPOTHESE : a valider)
 
 % Ponderations du critere
 %W    = 1e-2*eye(4);   % regularisation sur les variations de commande
-c_T  = 0;             % poids du temps d'arrivee (extension "advanced") [-]
+c_T  = 1;             % poids du temps d'arrivee (extension "advanced") [-]
 
 % Conditions aux limites
 psi0 = 0;
@@ -361,5 +361,5 @@ fprintf('Tf optimal : %.2f s\n', Tf_sol);
 fprintf('Energie    : %.1f J  (hover pendant Tf : %.1f J)\n', E_sol, P_ref*Tf_sol);
 fprintf('Statut IPOPT : %s\n', solver.stats().return_status);
 
-save("./sols/sol_casadi_obs.mat", 'X_sol', 'U_sol', 't_sol', 'Tf_sol', ...
-    'drone', 'mot', 'batt'); % metadata
+save("./sols/sol_casadi_obs.mat", 'X_sol', 'U_sol', 't_sol', 'Tf_sol') %, ...
+    %'drone', 'mot', 'batt', 'scen'); % metadata

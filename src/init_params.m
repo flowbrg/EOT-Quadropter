@@ -29,6 +29,7 @@ mot.Ki = 9.42e-2;
 
 % NLP Parameters
 nlp.N  = 100;
+nlp.c_T = 0;
 nlp.nx = 16;  nlp.nu = 4;
 nlp.P_ref = Pm_rows(drone.w_h*ones(4,1), zeros(4,1), drone, mot);   % [W], hover
 

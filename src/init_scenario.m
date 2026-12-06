@@ -25,7 +25,7 @@ scen.buildings = [
     27, 40,  4, 4, 15;   % B3 — very tall square,  central obstacle (max hz)
     35, 25,  3, 6,  9;   % B4 — elongated in y,    upper middle zone
     10, 25,  5, 5, 11;   % B5 — large square,      final approach
-    25, 25,  2, 2,  5;
+    23, 23,  4, 4,  7;
     ];
 
 scen.n_buildings = size(scen.buildings, 1);

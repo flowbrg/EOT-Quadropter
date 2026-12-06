@@ -15,7 +15,6 @@ w_max = 1.8*w_h;
 assert(size(X_sol,1)==16, 'X_sol must contain 16 states.');
 assert(size(U_sol,1)==4,  'U_sol must contain 4 inputs.');
 assert(size(X_sol,2)==numel(t_sol), 'Incompatible dimensions between X_sol and t_sol.');
-assert(exist('batt','var')==1, 'Variable batt is missing. Load battery parameters.');
 
 t_sol = t_sol(:);
 

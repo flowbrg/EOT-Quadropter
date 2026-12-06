@@ -230,9 +230,6 @@ pos_error = sqrt(sum((pos_real-pos_expected).^2,2));
 
 figure(4); clf;
 set(gcf,'Name','Tracking error', ...
-    'Position',[1000 70 700 700]);
-
-set(gcf,'Name','Tracking error', ...
     'Position',[1000 70 700 550]);
 
 plot(t_real,pos_error,'LineWidth',1.5);
