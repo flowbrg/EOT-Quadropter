@@ -1,4 +1,3 @@
-
 %% compare_models.m
 %
 % Compare the frequency responses of:
