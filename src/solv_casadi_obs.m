@@ -27,7 +27,7 @@ ang_lim  = deg2rad(35);              % (HYPOTHESE : a valider)
 
 % Ponderations du critere
 %W    = 1e-2*eye(4);   % regularisation sur les variations de commande
-c_T  = 1;             % poids du temps d'arrivee (extension "advanced") [-]
+c_T  = 1/Tf_max;             % poids du temps d'arrivee (extension "advanced") [-]
 
 % Conditions aux limites
 psi0 = 0;
