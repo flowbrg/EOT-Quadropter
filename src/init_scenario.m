@@ -19,13 +19,18 @@ scen.target_vel = [0, 0, 0];     % [m/s] zero final velocity (touchdown landing)
 %  dx, dy  : horizontal half-dimensions [m] -> occupies [xc-dx, xc+dx] x [yc-dy, yc+dy]
 %  hz      : total height [m]              -> occupies z in [0, hz]
 
+%scen.buildings = [
+%    25, 20,  5, 3,  7;   % B2 — wide,              center-left
+%    27, 40,  4, 4, 15;   % B3 — very tall square,  central obstacle (max hz)
+%    40, 25,  3, 6,  9;   % B4 — elongated in y,    upper middle zone
+%    15, 30,  5, 5, 11;   % B5 — large square,      final approach
+%    ];
+
 scen.buildings = [
-    10, 10,  3, 4, 12;   % B1 — thin and tall,     blocks the lower diagonal
-    30, 15,  5, 3,  7;   % B2 — wide,              center-left
-    27, 40,  4, 4, 15;   % B3 — very tall square,  central obstacle (max hz)
-    35, 25,  3, 6,  9;   % B4 — elongated in y,    upper middle zone
-    10, 25,  5, 5, 11;   % B5 — large square,      final approach
-    23, 23,  4, 4,  7;
+    20, 20,  5, 3,  7;   % B2 — wide,              center-left
+    50, 25,  4, 4, 15;   % B3 — very tall square,  central obstacle (max hz)
+    30, 40,  6, 3,  9;   % B4 — elongated in y,    upper middle zone
+    35, 10,  5, 5, 11;   % B5 — large square,      final approach
     ];
 
 scen.n_buildings = size(scen.buildings, 1);

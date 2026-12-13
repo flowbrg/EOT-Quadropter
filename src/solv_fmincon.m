@@ -23,7 +23,7 @@ w_h     = drone.w_h;                        % hover speed [rad/s]
 w_min  = 0.1*w_h;   w_max = 1.8*w_h;        % [rad/s]
 dw_min = -500;      dw_max = 500;           % [rad/s^2]
 ang_lim = deg2rad(35);                      % phi, theta limit [rad]
-c_T    = 1;                          % arrival time weight [-]
+c_T    = 1/Tf_max;                          % arrival time weight [-]
 
 % Initial state (t=0, not initial guess/trajectory)
 psi0 = 0;
@@ -40,8 +40,11 @@ assert(all(isfinite(f_hov)), 'dyn_vec returns NaN/Inf at hover');
 P_ref = nlp.P_ref;  % [W], hover
 
 %% Optimization variables
-x_lb = [scen.x_min; scen.y_min; scen.z_min; -inf(3,1); -ang_lim; -ang_lim; -inf; -inf(3,1); w_min*ones(4,1)];
-x_ub = [scen.x_max; scen.y_max; scen.z_max;  inf(3,1);  ang_lim;  ang_lim;  inf;  inf(3,1); w_max*ones(4,1)];
+eps = 1e-2;
+% Lower bounds
+x_lb = [scen.x_min-eps; scen.y_min-eps; scen.z_min-eps; -inf(3,1); -ang_lim; -ang_lim; -inf; -inf(3,1); w_min*ones(4,1)];
+% Upper bounds
+x_ub = [scen.x_max+eps; scen.y_max+eps; scen.z_max+eps;  inf(3,1);  ang_lim;  ang_lim;  inf;  inf(3,1); w_max*ones(4,1)];
 
 Tf = optimvar('Tf', 1,       'LowerBound', Tf_min,              'UpperBound', Tf_max);
 X  = optimvar('X',  nx, N+1, 'LowerBound', repmat(x_lb,1,N+1),  'UpperBound', repmat(x_ub,1,N+1));

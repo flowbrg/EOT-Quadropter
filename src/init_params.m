@@ -13,7 +13,7 @@ drone.Jzz = 9.0e-3;     % Inertia around zb [kg.m^2]
 drone.w_h = sqrt(drone.m*9.81/(4*drone.k_T));  % Hover rotor speed [rad/s]
 
 % Battery
-batt.C       = 1.3*3600;               % capacity: 1300 mAh = 4680 A.s
+batt.C       = 1.3*3600/10;               % capacity: 1300 mAh = 4680 A.s
 batt.Pol_ocv = [-55 153 -155 67.6 0];  % polynomial part of V_oc(SoC) (see dyn_uav)
 batt.E_ocv   = 10.6; %11.1;                   % nominal open-circuit voltage, 3S LiPo [V]
 batt.R_int   = 0.05;                   % internal resistance [Ohm]
