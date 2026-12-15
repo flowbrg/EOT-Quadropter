@@ -15,7 +15,7 @@ The repository addresses MathWorks Challenge Project #237 (*Energy-Optimal Traje
 
 - Optimization ToolBox
 - Symbolic Math Toolbox
-- CasADi (not necessary to use `src/main.m` or `docs/main.mlx`)
+- CasADi (optional, not necessary to use `docs/main.mlx`)
 
 
 ## 2. Start
@@ -38,7 +38,7 @@ This `src/main.m` script is written so that you do not have to rerun the solving
 The NLP uses a 16-state model $[x\ y\ z\ v_x\ v_y\ v_z\ \phi\ \theta\ \psi\ p\ q\ r\ \omega_1\ldots\omega_4]$ with the rotor accelerations $\dot\omega_i$ as inputs, discretized on $N$ intervals (`nlp.N`, set in `src/init_params.m`).
 The full derivation (dynamics, motor, battery, energy criterion, collocation, Hessian) is in `docs/`.
 
-## 3. Repository structure (NEED UPDATE)
+## 3. Repository structure
 
 ```
 .
@@ -47,22 +47,21 @@ The full derivation (dynamics, motor, battery, energy criterion, collocation, He
 ├── figures/                    Figures (.jpg) and their draw.io sources (figures/src/)
 ├── docs/                       Complete notebook: equations, models, trajectory-solving details
 │   ├── main.mlx / main.pdf     Notebook and its PDF export
-│   ├── data/                   fmincon_objective.m, fmincon_constraints.m, hess_loc.m   Auxiliary files used by the notebook
+│   ├── generated_fmincon/      fmincon_objective.m, fmincon_constraints.m, hess_loc.m   Auxiliary files used by the notebook
 └── src/                        All the code
     ├── init_params.m           Creates data/params.mat: UAV, motor, battery and NLP parameters (e.g. nlp.N)
     ├── init_scenario.m         Creates data/scenario.mat: obstacles, target, initial point (shared by all runs)
     ├── data/                   params.mat, scenario.mat (+ generated_fmincon/, git-ignored)
-    ├── nlp_solv_fmincon.m      Obstacle-free trajectory, fmincon + L-BFGS
-    ├── nlp_solv_fmincon_2.m    Trajectory with obstacles, fmincon + exact Hessian
-    ├── gen_hess_loc.m          Symbolic generation of the exact Hessian blocks (model/hess_loc.m, data/generated_fmincon/)
-    ├── plot_nlp.m              Plots obstacle-free solutions (fmincon or CasADi: uncomment the line at the top)
-    ├── plot_nlp_2.m            Plots solutions with obstacles (fmincon or CasADi: uncomment the line at the top)
+    ├── solv_fmincon.m          Obstacle-free trajectory, fmincon + exact Hesian
+    ├── solv_fmincon_obs.m      Trajectory with obstacles, fmincon + exact Hessian
+    ├── solv_casadi.m           Obstacle-free trajectory, CasADi + IPOPT
+    ├── solv_casadi_obs.m       Trajectory with obstacles, CasADi + IPOPT
+    ├── plot_sol.m              Plots obstacle-free solutions (fmincon or CasADi)
+    ├── plot_sol_obs.m          Plots solutions with obstacles (fmincon or CasADi)
     ├── plot_scenario.m         Plots the flight space and the obstacles
-    ├── test_aug.m              Test script for dyn_uav.m (augmented model)
-    ├── test_motor_reduction.m  Test: planner model vs full motor + battery model
     ├── compare_models.m        Test: simple 12-state model (dyn) vs augmented 21-state model (dyn_uav)
     ├── model/                  Model functions (dyn, dyn_vec, dyn_uav, dyn_bldcm, dutycycle, Pm_rows, hess_loc)
-    ├── old/                    CasADi versions of the two fmincon solver scripts
-    ├── sols/                   Saved solutions (sol_fmincon, sol_fmincon_2, sol_casadi, sol_casadi_2 .mat)
+    ├── old/                    old unused scripts (kept for code snippets)
+    ├── sols/                   Saved solutions (sol_fmincon, sol_fmincon_obs, sol_casadi, sol_casadi_obs .mat)
     └── misc/                   Early separate models and Simulink tests (battery, bldcm, drone_dynamics, uav_simulink), kept for reference
 ```
